@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+sandbox_root="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox"
+server_name="sandbox_4"
+root_dir="$sandbox_root"
+summary_log="$sandbox_root/test/resources/sandbox_4_summary.txt"
+
+automation_desc="Sandbox 4 E2E description"
+
+mkdir -p "$sandbox_root/test/resources"
+
+cat > "$root_dir/.tmux.md" <<EOF
+desc: $automation_desc
+EOF
+
+cat > "$root_dir/README.md" <<EOF
+# Sandbox 4 Test README
+
+This is a test README for sandbox 4 summary verification.
+EOF
+
+if ! tmux -L "$server_name" has-session 2>/dev/null; then
+  tmux -L "$server_name" new-session -d -s sandbox4_e2e -c "$root_dir"
+else
+  tmux -L "$server_name" new-session -d -s sandbox4_e2e -c "$root_dir" 2>/dev/null || true
+fi
+
+tmux -L "$server_name" set-option -t sandbox4_e2e @root "$root_dir"
+
+TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+  /bin/bash "$sandbox_root/scripts/setup_sandbox_4_session.sh" sandbox4_e2e
+
+TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+  /bin/bash "$sandbox_root/scripts/sync_session_desc.sh" sandbox4_e2e
+
+expected_windows=(opencode files tui summary)
+for name in "${expected_windows[@]}"; do
+  if ! tmux -L "$server_name" list-windows -t sandbox4_e2e -F '#{window_name}' | grep -qx "$name"; then
+    echo "Missing window: $name"
+    exit 1
+  fi
+done
+
+tmux -L "$server_name" select-window -t sandbox4_e2e:opencode
+tmux -L "$server_name" select-window -t sandbox4_e2e:files
+tmux -L "$server_name" select-window -t sandbox4_e2e:tui
+tmux -L "$server_name" select-window -t sandbox4_e2e:summary
+
+TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+  /bin/bash "$sandbox_root/scripts/session_summary.sh" sandbox4_e2e > "$summary_log"
+
+if ! grep -q "Desc: desc: $automation_desc" "$summary_log"; then
+  echo "Summary missing description"
+  exit 1
+fi
+
+if ! grep -q "README preview: $root_dir/README.md" "$summary_log"; then
+  echo "Summary missing README preview"
+  exit 1
+fi
+
+echo "Sandbox 4 E2E test passed"
