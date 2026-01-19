@@ -3,6 +3,13 @@
 ## Overview
 This project provides tmux-based sandbox configurations and helper scripts for launching structured tmux sessions with metadata, previews, and automation.
 
+## Sandbox 3
+Run sandbox 3 with the fzf picker and dual preview:
+
+```bash
+tmux -L sandbox_3 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandbox_tmux/sandbox_3/tmux.conf" new-session
+```
+
 ## Sandbox 4 Notes
 ### Issue: Missing windows after `new-session`
 When starting sandbox 4 with:

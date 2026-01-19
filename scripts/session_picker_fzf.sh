@@ -10,7 +10,9 @@ if [ -z "$sessions" ]; then
   exit 0
 fi
 
-selected="$(printf "%s\n" "$sessions" | fzf --delimiter $'\t' --with-nth=1,2 --preview "bash $preview_script {1}" --preview-window=down:50%:wrap)"
+preview_cmd="bash \"$preview_script\" {1}"
+
+selected="$(printf "%s\n" "$sessions" | SHELL=/bin/bash fzf --delimiter $'\t' --with-nth=1,2 --preview "$preview_cmd" --preview-window=down:50%:wrap)"
 
 if [ -z "$selected" ]; then
   exit 0
