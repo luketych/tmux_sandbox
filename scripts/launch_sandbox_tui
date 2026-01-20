@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+sandbox_root="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox"
+
+usage() {
+  cat <<'EOF'
+Usage: launch_sandbox_tui [--sandbox ID] [--root PATH] [--session NAME] [--detached] [--verbose] [--restore-hook]
+
+Options:
+  --sandbox ID    Sandbox id (sandbox_1..sandbox_4), skips fzf
+  --root PATH     Working directory for the new session
+  --session NAME  Session name (defaults to sandbox id)
+  --detached      Create session detached (do not attach)
+  --verbose       Print extra status output
+  --restore-hook  Restore sandbox 4 hook after launch
+  -h, --help      Show this help
+EOF
+}
+
+root_path=""
+session_name=""
+detached=0
+verbose=0
+sandbox_id=""
+restore_hook=0
+
+log() {
+  if [ "$verbose" -eq 1 ]; then
+    echo "$@"
+  fi
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --root)
+      root_path="${2:-}"
+      shift 2
+      ;;
+    --session)
+      session_name="${2:-}"
+      shift 2
+      ;;
+    --detached)
+      detached=1
+      shift
+      ;;
+    --verbose)
+      verbose=1
+      shift
+      ;;
+    --sandbox)
+      sandbox_id="${2:-}"
+      shift 2
+      ;;
+    --restore-hook)
+      restore_hook=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1"
+      usage
+      exit 1
+      ;;
+  esac
+ done
+
+if [ -z "$sandbox_id" ] && ! command -v fzf >/dev/null 2>&1; then
+  echo "fzf is required for the launcher"
+  exit 1
+fi
+
+if [ -z "$root_path" ]; then
+  root_path="$sandbox_root"
+fi
+
+if [ ! -d "$root_path" ]; then
+  echo "Root path not found: $root_path"
+  exit 1
+fi
+
+if [ "$root_path" = "/" ]; then
+  echo "Warning: root path is '/' and may break sandbox setup"
+fi
+
+log "Resolved root path: $root_path"
+
+if [ -n "$sandbox_id" ]; then
+  selection="$sandbox_id"
+else
+  selection=$(printf '%s\n' sandbox_1 sandbox_2 sandbox_3 sandbox_4 | fzf --prompt="Select sandbox: ")
+fi
+if [ -z "$selection" ]; then
+  echo "No sandbox selected"
+  exit 1
+fi
+
+socket_name="$selection"
+config_path="$sandbox_root/sandboxes/$selection/tmux.conf"
+
+if [ ! -f "$config_path" ]; then
+  echo "Missing tmux config: $config_path"
+  exit 1
+fi
+
+if [ -z "$session_name" ]; then
+  session_name="$selection"
+fi
+
+session_flags=(new-session -s "$session_name" -c "$root_path" -f "$config_path")
+if [ "$detached" -eq 1 ]; then
+  session_flags=(new-session -d -s "$session_name" -c "$root_path" -f "$config_path")
+fi
+
+if [ "$selection" = "sandbox_4" ]; then
+  # Sandbox 4 runs setup via a manual path to avoid hook failures in detached mode.
+  session_flags=(new-session -s "$session_name" -c "$root_path")
+  if [ "$detached" -eq 1 ]; then
+    session_flags=(new-session -d -s "$session_name" -c "$root_path")
+  fi
+  # Temporarily clear the hook; it can fail in non-TTY contexts.
+  log "Sandbox 4: clearing after-new-session hook before create"
+  tmux -L "$socket_name" set-hook -g after-new-session "" 2>/dev/null || true
+fi
+
+log "tmux -L $socket_name ${session_flags[*]}"
+tmux -L "$socket_name" "${session_flags[@]}"
+
+if [ "$selection" = "sandbox_4" ]; then
+  log "Sandbox 4: bypassing after-new-session hook; applying config and setup manually"
+  # Load the sandbox 4 tmux config after session creation.
+  log "tmux -L $socket_name source-file $config_path"
+  tmux -L "$socket_name" source-file "$config_path"
+  # Ensure @root is correct so the summary and metadata scripts can resolve paths.
+  log "tmux -L $socket_name set-option -t $session_name @root $root_path"
+  tmux -L "$socket_name" set-option -t "$session_name" @root "$root_path"
+  tmux_socket="$(tmux -L "$socket_name" display-message -p '#{socket_path}')"
+  log "TMUX_SOCKET=$tmux_socket /bin/bash $sandbox_root/scripts/setup_sandbox_4_session.sh $session_name"
+  TMUX_SOCKET="$tmux_socket" /bin/bash "$sandbox_root/scripts/setup_sandbox_4_session.sh" "$session_name"
+  # Restore the hook for future sessions once manual setup is complete.
+  if [ "$restore_hook" -eq 1 ]; then
+    log "Sandbox 4: restoring after-new-session hook"
+    tmux -L "$socket_name" source-file "$config_path"
+    tmux -L "$socket_name" set-hook -g after-new-session "run-shell 'tmux set-option -t #{session_name} @root \"#{pane_current_path}\"; /bin/bash /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/sync_session_desc.sh #{session_name}; env TMUX_SOCKET=#{socket_path} /bin/bash /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/setup_sandbox_4_session.sh #{session_name}'"
+    log "Sandbox 4: restored after-new-session hook"
+  fi
+fi
+
+if [ "$detached" -eq 0 ]; then
+  tmux -L "$socket_name" attach-session -t "$session_name"
+fi
+
