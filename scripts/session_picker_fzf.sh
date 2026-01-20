@@ -7,6 +7,7 @@ preview_script="$root_path/scripts/session_dual_preview.sh"
 default_log="$root_path/.tmux_tmp/sandbox_3_picker.log"
 log_file="${SESSION_PICKER_LOG:-$default_log}"
 log() {
+  mkdir -p "$(dirname "$log_file")"
   touch "$log_file"
   printf "%s\n" "$1" >> "$log_file"
 }

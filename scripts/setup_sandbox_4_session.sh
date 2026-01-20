@@ -16,12 +16,23 @@ target_session="${session_name}:"
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Prefer a no-emoji symlink to avoid shell parsing issues.
+if [ -d "/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji" ]; then
+  script_dir="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji/scripts"
+fi
+
 root_path="$("${tmux_cmd[@]}" show-option -t "$session_name" -qv @root)"
 if [ -z "$root_path" ]; then
   root_path="$("${tmux_cmd[@]}" display-message -p -t "$target_session" "#{pane_current_path}")"
 fi
 if [ -z "$root_path" ]; then
   root_path="$HOME"
+fi
+
+if [ -d "/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji" ]; then
+  if [ "$root_path" = "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox" ]; then
+    root_path="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji"
+  fi
 fi
 
 first_window="$("${tmux_cmd[@]}" list-windows -t "$target_session" -F '#{window_id}' | head -n 1)"

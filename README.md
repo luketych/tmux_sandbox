@@ -25,5 +25,3 @@ To skip `fzf`, pass `--sandbox`:
 ```
 
 By default, sandbox 4 disables the `after-new-session` hook for the launch to avoid detached failures. To restore the hook afterward, add `--restore-hook`.
-
-When launching sandbox 4, it temporarily clears the `after-new-session` hook, creates the session, and restores the hook afterward. This prevents hook failures in detached mode while preserving default behavior for future sessions.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sandbox_root="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox"
+sandbox_root="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji"
 
 usage() {
   cat <<'EOF'
@@ -145,7 +145,7 @@ if [ "$selection" = "sandbox_4" ]; then
   if [ "$restore_hook" -eq 1 ]; then
     log "Sandbox 4: restoring after-new-session hook"
     tmux -L "$socket_name" source-file "$config_path"
-    tmux -L "$socket_name" set-hook -g after-new-session "run-shell 'tmux set-option -t #{session_name} @root \"#{pane_current_path}\"; /bin/bash /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/sync_session_desc.sh #{session_name}; env TMUX_SOCKET=#{socket_path} /bin/bash /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/setup_sandbox_4_session.sh #{session_name}'"
+    tmux -L "$socket_name" set-hook -g after-new-session "run-shell 'tmux set-option -t #{session_name} @root \"#{pane_current_path}\"; /bin/bash /Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji/scripts/sync_session_desc.sh #{session_name}; env TMUX_SOCKET=#{socket_path} /bin/bash /Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji/scripts/setup_sandbox_4_session.sh #{session_name}'"
     log "Sandbox 4: restored after-new-session hook"
   fi
 fi
