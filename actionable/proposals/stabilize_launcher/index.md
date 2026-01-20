@@ -18,6 +18,9 @@ Always restore the sandbox 4 hook after launch unless a `--no-restore-hook` flag
 #### Session collision handling
 If a session name already exists, prompt to attach, replace, or choose a new name so the launcher avoids silent failures.
 
+#### Picker window reuse
+When `Prefix + b` is pressed in sandbox 3, reuse an existing `picker` window or generate a unique picker name to avoid name collisions.
+
 #### Better root handling
 Add `--root auto` to resolve the repo root via `git rev-parse --show-toplevel`, with a fallback to the current directory.
 
