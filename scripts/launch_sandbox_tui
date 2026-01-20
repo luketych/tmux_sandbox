@@ -100,7 +100,7 @@ if [ -z "$selection" ]; then
 fi
 
 socket_name="$selection"
-config_path="$sandbox_root/sandbox_tmux/$selection/tmux.conf"
+config_path="$sandbox_root/sandboxes/$selection/tmux.conf"
 
 if [ ! -f "$config_path" ]; then
   echo "Missing tmux config: $config_path"

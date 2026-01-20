@@ -6,10 +6,10 @@ Build a tmux-based project metadata and session selector system with multiple sa
 ## Current State
 
 ### Repo Layout
-- `sandbox_tmux/sandbox_1/tmux.conf`: baseline chooser + metadata sync.
-- `sandbox_tmux/sandbox_2/tmux.conf`: OpenCode postfix experiments.
-- `sandbox_tmux/sandbox_3/tmux.conf`: fzf chooser with dual preview (metadata + README).
-- `sandbox_tmux/sandbox_4/tmux.conf`: 4-window workspace (OpenCode, files, TUI, summary).
+- `sandboxes/sandbox_1/tmux.conf`: baseline chooser + metadata sync.
+- `sandboxes/sandbox_2/tmux.conf`: OpenCode postfix experiments.
+- `sandboxes/sandbox_3/tmux.conf`: fzf chooser with dual preview (metadata + README).
+- `sandboxes/sandbox_4/tmux.conf`: 4-window workspace (OpenCode, files, TUI, summary).
 - `scripts/`: all shared tmux helper scripts.
 - `test/`: test assets + plans.
   - `test/scripts/`: runnable test scripts.
@@ -55,7 +55,7 @@ Build a tmux-based project metadata and session selector system with multiple sa
 
 ## How to Resume
 1. Launch sandbox 4:
-   - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandbox_tmux/sandbox_4/tmux.conf new-session`
+   - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandboxes/sandbox_4/tmux.conf new-session`
 2. Run tests:
    - `bash test/scripts/sandbox_4_e2e.sh`
    - `bash test/scripts/cleanup_sandbox_4_e2e.sh`

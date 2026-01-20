@@ -51,7 +51,7 @@ Enable reliable, automated testing of sandbox 4 in a non-interactive runner whil
    - `TMUX_SOCKET=... /bin/bash scripts/session_summary.sh sandbox4_e2e`
 
 ## Files Updated
-- `sandbox_tmux/sandbox_4/tmux.conf`
+- `sandboxes/sandbox_4/tmux.conf`
 - `scripts/setup_sandbox_4_session.sh`
 - `scripts/sync_session_desc.sh`
 - `scripts/session_summary.sh`

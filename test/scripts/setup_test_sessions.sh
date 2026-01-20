@@ -3,7 +3,7 @@ set -euo pipefail
 
 sandbox_id="${1:-1}"
 base_dir="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/test/resources"
-config_path="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandbox_tmux/sandbox_${sandbox_id}/tmux.conf"
+config_path="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandboxes/sandbox_${sandbox_id}/tmux.conf"
 server_name="sandbox_${sandbox_id}"
 
 tmux -L "$server_name" source-file "$config_path" 2>/dev/null || true

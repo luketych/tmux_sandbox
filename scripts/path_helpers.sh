@@ -14,7 +14,7 @@ scripts_path() {
 
 sandbox_config_path() {
   local sandbox_id="${1:-1}"
-  printf "%s" "$sandbox_root/sandbox_tmux/sandbox_${sandbox_id}/tmux.conf"
+  printf "%s" "$sandbox_root/sandboxes/sandbox_${sandbox_id}/tmux.conf"
 }
 
 sandbox_test_scripts_path() {

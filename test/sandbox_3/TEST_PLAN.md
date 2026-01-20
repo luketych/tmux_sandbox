@@ -5,7 +5,7 @@ Validate the fzf-based chooser with dual preview (metadata + README) works in is
 
 ## Setup
 - Launch sandbox 3 in a dedicated tmux server:
-  - `tmux -L sandbox_3 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandbox_tmux/sandbox_3/tmux.conf new-session`
+  - `tmux -L sandbox_3 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandboxes/sandbox_3/tmux.conf new-session`
 - Create two test project roots under `test/resources/` with distinct `.tmux.md` and `README.md` files.
 
 ## Test Cases
