@@ -8,6 +8,8 @@ Session chooser with fzf and a dual preview (metadata + README). Designed for ke
 tmux -L sandbox_3 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandboxes/sandbox_3/tmux.conf" new-session
 ```
 
+Ensure the wrapper is installed (see the repo README) so picker hooks can run.
+
 ## What to Expect
 - A shell window plus a picker window when invoked.
 - fzf list with two-column preview: metadata and README.

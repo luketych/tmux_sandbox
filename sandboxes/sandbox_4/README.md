@@ -8,6 +8,8 @@ Four-window workspace with live summary output. This sandbox focuses on a full s
 tmux -L sandbox_4 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/sandboxes/sandbox_4/tmux.conf" new-session
 ```
 
+Ensure the wrapper is installed (see the repo README) so hooks can run.
+
 ## What to Expect
 - Windows: `opencode`, `files`, `tui`, `summary`.
 - `summary` shows session root, description, and README preview.

@@ -11,6 +11,14 @@ Each sandbox has its own README with run instructions and usage notes:
 - `sandboxes/sandbox_3/README.md`
 - `sandboxes/sandbox_4/README.md`
 
+## Wrapper Setup
+The sandboxes use a wrapper script to avoid emoji path parsing issues in tmux command strings. Install it once:
+
+```bash
+mkdir -p /Users/luketych/bin
+ln -s "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/tmux_sandbox_runner" "/Users/luketych/bin/tmux_sandbox_runner"
+```
+
 ## Sandbox Launcher
 The `scripts/launch_sandbox_tui` launcher uses `fzf` to pick a sandbox and supports options:
 
