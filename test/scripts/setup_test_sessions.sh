@@ -14,4 +14,9 @@ echo "Session One description: alpha" > "$base_dir/session_one/.tmux.md"
 echo "Session Two description: beta" > "$base_dir/session_two/.tmux.md"
 
 tmux -L "$server_name" -f "$config_path" new-session -d -s test_session_one -c "$base_dir/session_one" || true
+tmux -L "$server_name" set-option -t test_session_one @root "$base_dir/session_one" || true
+TMUX_SERVER_NAME="$server_name" /Users/luketych/bin/tmux_sandbox_runner sync_session_desc test_session_one || true
+
 tmux -L "$server_name" -f "$config_path" new-session -d -s test_session_two -c "$base_dir/session_two" || true
+tmux -L "$server_name" set-option -t test_session_two @root "$base_dir/session_two" || true
+TMUX_SERVER_NAME="$server_name" /Users/luketych/bin/tmux_sandbox_runner sync_session_desc test_session_two || true

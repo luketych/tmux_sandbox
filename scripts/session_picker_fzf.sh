@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root_path="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji"
+root_path="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 preview_script="$root_path/scripts/session_dual_preview.sh"
 
 default_log="$root_path/.tmux_tmp/sandbox_3_picker.log"
