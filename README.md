@@ -32,4 +32,4 @@ To skip `fzf`, pass `--sandbox`:
 ./scripts/launch_sandbox_tui --sandbox sandbox_4 --root "/path" --session mysession --detached
 ```
 
-By default, sandbox 4 disables the `after-new-session` hook for the launch to avoid detached failures. To restore the hook afterward, add `--restore-hook`.
+When using the launcher, sandbox 4 disables the `after-new-session` hook during creation to avoid detached failures. To restore the hook afterward, add `--restore-hook`.

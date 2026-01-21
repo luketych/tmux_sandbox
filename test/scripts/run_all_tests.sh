@@ -2,7 +2,8 @@
 set -euo pipefail
 
 sandbox_id="${1:-1}"
-base_dir="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/test/scripts"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+base_dir="$script_dir"
 
 bash "$base_dir/setup_test_sessions.sh" "$sandbox_id"
 bash "$base_dir/verify_test_sessions.sh" "$sandbox_id"
