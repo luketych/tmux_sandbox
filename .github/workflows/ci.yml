@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  tests:
+    name: ci/tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install tmux
+        run: sudo apt-get update && sudo apt-get install -y tmux
+      - name: Sandbox 4 E2E
+        run: bash test/scripts/sandbox_4_e2e.sh
+      - name: Run all tests
+        run: bash test/scripts/run_all_tests.sh
