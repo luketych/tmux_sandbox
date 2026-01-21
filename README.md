@@ -15,8 +15,7 @@ Each sandbox has its own README with run instructions and usage notes:
 The sandboxes use a wrapper script to avoid emoji path parsing issues in tmux command strings. Install it once:
 
 ```bash
-mkdir -p /Users/luketych/bin
-ln -s "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/tmux_sandbox_runner" "/Users/luketych/bin/tmux_sandbox_runner"
+bash scripts/install_runner.sh
 ```
 
 ## Sandbox Launcher
