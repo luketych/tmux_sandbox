@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sandbox_root="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+sandbox_root="$(cd "$script_dir/../.." && pwd)"
 server_name="sandbox_4"
 root_dir="$sandbox_root"
 summary_log="$sandbox_root/test/resources/sandbox_4_summary.txt"
