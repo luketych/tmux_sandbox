@@ -3,7 +3,6 @@
 SANDBOX_DEFAULT_WINDOWS=(
   "opencode||auto"
   "files||auto"
-  "tui||auto"
   "summary||auto"
 )
 
