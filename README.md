@@ -33,6 +33,15 @@ To skip `fzf`, pass `--sandbox`:
 
 When using the launcher, sandbox 4 disables the `after-new-session` hook during creation to avoid detached failures. To restore the hook afterward, add `--restore-hook`.
 
+## Helpful Scripts
+- `setup_session.sh`: recreate missing default windows for sandbox 4.
+- `add_window.sh`: add a sandbox 4 preset window by name.
+- `scripts/tmux_sandbox_runner`: wrapper for running helper actions from anywhere.
+
+## Troubleshooting
+- If commands run outside tmux target the wrong server, set `TMUX_SOCKET` explicitly (see `actionable/lessons/tmux_socket_context.md`).
+- If a window disappears after you switch away, the command likely exited; use a preset with `exec $SHELL` or recreate the window (see `actionable/lessons/tmux_window_lifecycle.md`).
+
 ## Sandbox 4 Preset Demo (fish)
 1) Create + attach, then add windows inside tmux
 
