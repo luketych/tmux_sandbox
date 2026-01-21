@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -uo pipefail
+set -euo pipefail
 
 session_name="${1:-}"
 
@@ -21,6 +21,25 @@ if [ -d "/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji" ]; then
   script_dir="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji/scripts"
 fi
 
+sandbox_root="$(cd "$script_dir/.." && pwd)"
+config_path="$sandbox_root/sandboxes/sandbox_4/config.sh"
+
+SANDBOX_DEFAULT_WINDOWS=()
+SANDBOX_PRESET_WINDOWS=()
+if [ -f "$config_path" ]; then
+  # shellcheck source=/dev/null
+  source "$config_path"
+fi
+
+if [ "${#SANDBOX_DEFAULT_WINDOWS[@]}" -eq 0 ]; then
+  SANDBOX_DEFAULT_WINDOWS=(
+    "opencode||auto"
+    "files||auto"
+    "tui||auto"
+    "summary||auto"
+  )
+fi
+
 root_path="$("${tmux_cmd[@]}" show-option -t "$session_name" -qv @root)"
 if [ -z "$root_path" ]; then
   root_path="$("${tmux_cmd[@]}" display-message -p -t "$target_session" "#{pane_current_path}")"
@@ -36,17 +55,20 @@ if [ -d "/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji" ]; then
 fi
 
 first_window="$("${tmux_cmd[@]}" list-windows -t "$target_session" -F '#{window_id}' | head -n 1)"
-if [ -n "$first_window" ]; then
-  "${tmux_cmd[@]}" rename-window -t "$first_window" opencode
-fi
 
 opencode_cmd="opencode"
 if ! command -v opencode >/dev/null 2>&1; then
   opencode_cmd="bash"
 fi
 
-if [ -n "$first_window" ]; then
-  "${tmux_cmd[@]}" send-keys -t "$first_window" "cd \"$root_path\"; $opencode_cmd" C-m
+opencode_window="$("${tmux_cmd[@]}" display-message -t "$session_name:opencode" -p '#{window_id}' 2>/dev/null || true)"
+if [ -n "$first_window" ] && [ -z "$opencode_window" ]; then
+  "${tmux_cmd[@]}" rename-window -t "$first_window" opencode
+  opencode_window="$first_window"
+fi
+
+if [ -n "$opencode_window" ]; then
+  "${tmux_cmd[@]}" send-keys -t "$opencode_window" "cd \"$root_path\"; $opencode_cmd" C-m
 fi
 
 ensure_window() {
@@ -69,9 +91,53 @@ elif command -v lf >/dev/null 2>&1; then
   file_nav_cmd="lf"
 fi
 
-ensure_window "files" "$file_nav_cmd"
-ensure_window "tui" "bash -lc 'echo "\""TODO: set TUI navigator command"\""; exec $SHELL'"
-ensure_window "summary" "/bin/bash \"$script_dir/session_summary_watch.sh\" '$session_name'"
+resolve_auto_command() {
+  local name="$1"
+  local command="$2"
+
+  if [ "$command" != "auto" ]; then
+    echo "$command"
+    return 0
+  fi
+
+  case "$name" in
+    opencode)
+      echo "$opencode_cmd"
+      ;;
+    files)
+      echo "$file_nav_cmd"
+      ;;
+    tui)
+      echo "bash -lc 'echo \"TODO: set TUI navigator command\"; exec $SHELL'"
+      ;;
+    summary)
+      echo "/bin/bash \"$script_dir/session_summary_watch.sh\" '$session_name'"
+      ;;
+    *)
+      echo "bash -lc 'exec $SHELL'"
+      ;;
+  esac
+}
+
+for entry in "${SANDBOX_DEFAULT_WINDOWS[@]}"; do
+  name="${entry%%||*}"
+  command="${entry#*||}"
+
+  if [ -z "$name" ]; then
+    continue
+  fi
+
+  if [ "$name" = "opencode" ]; then
+    continue
+  fi
+
+  if [ -z "$command" ] || [ "$command" = "$entry" ]; then
+    command="auto"
+  fi
+
+  resolved_command="$(resolve_auto_command "$name" "$command")"
+  ensure_window "$name" "$resolved_command"
+done
 
 if [ -n "$first_window" ]; then
   "${tmux_cmd[@]}" select-window -t "$first_window"

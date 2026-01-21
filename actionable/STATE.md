@@ -16,9 +16,7 @@
 - Decide whether to adopt a wrapper-based root resolver to avoid emoji path parsing globally.
 
 ## Active Proposals
-- `proposals/implement_yaml_layouts/index.md`
 - `proposals/stabilize_launcher/index.md`
-- `proposals/tmux_tools_evaluation/index.md`
 
 ## Next Steps
 1) Decide on a root resolver strategy (symlink vs wrapper).

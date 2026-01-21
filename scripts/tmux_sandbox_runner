@@ -5,7 +5,7 @@ action="${1:-}"
 session_name="${2:-}"
 
 if [ -z "$action" ]; then
-  echo "usage: tmux_sandbox_runner <action> [session]"
+  echo "usage: tmux_sandbox_runner <action> [args]"
   exit 1
 fi
 tmux_cmd=(tmux)
@@ -46,6 +46,11 @@ case "$action" in
     ;;
   session_picker_fzf)
     exec "$repo_root/scripts/session_picker_fzf.sh"
+    ;;
+  add_sandbox_4_preset_window)
+    preset_name="${2:-}"
+    preset_session="${3:-}"
+    exec "$repo_root/scripts/add_sandbox_4_preset_window.sh" "$preset_name" "$preset_session"
     ;;
   *)
     echo "Unknown action: $action"

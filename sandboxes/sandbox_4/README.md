@@ -16,8 +16,15 @@ Ensure the wrapper is installed (see the repo README) so hooks can run.
 
 ## How to Use
 - Use Alt/Option+1..4 to switch windows.
+- Run helper scripts from the repo root.
 - If the summary window is missing, run:
 ```bash
-TMUX_SOCKET="$(tmux display-message -p '#{socket_path}')" \
-  /bin/bash "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/scripts/setup_sandbox_4_session.sh" "$(tmux display-message -p '#S')"
+./setup_session.sh "$(tmux display-message -p '#S')"
+```
+
+## Preset Windows
+Preset windows are defined in `sandboxes/sandbox_4/config.sh` and are not auto-created. To add one:
+
+```bash
+./add_window.sh eza_tree
 ```
