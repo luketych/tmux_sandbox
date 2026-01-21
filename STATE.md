@@ -35,6 +35,7 @@ Build a tmux-based project metadata and session selector system with multiple sa
 - `Alt-1..4` switches between windows.
 - `summary` shows `@root`, `@desc`, and README snippet.
 - Some issues still under investigation: window creation errors in certain sessions with numeric names; improvements were made by using `session_name:` targeting and removing `set -e` in the summary watcher.
+- Preset windows are configured in `sandboxes/sandbox_4/config.sh` and can be added with `add_window.sh`.
 
 ### Tests
 - `test/scripts/sandbox_4_e2e.sh`: creates a test session, verifies window names, runs summary checks, asserts README/desc output.
@@ -45,6 +46,7 @@ Build a tmux-based project metadata and session selector system with multiple sa
 - Sandbox 4 sometimes fails to create `summary` in existing sessions; fixed by using `session_name:` targets and removing `set -e` in `session_summary_watch.sh`.
 - Some scripts still contain absolute paths; a path helper was added, but not yet wired into all scripts.
 - If the summary window still disappears, add logging to `setup_sandbox_4_session.sh` and `session_summary_watch.sh`.
+- tmux socket targeting and one-shot window commands can cause confusing behavior when running helpers outside tmux (see `actionable/lessons/`).
 
 ## Desired State
 - Sandbox 4 reliably creates all windows (`opencode`, `files`, `tui`, `summary`) for any session name.
@@ -59,6 +61,9 @@ Build a tmux-based project metadata and session selector system with multiple sa
 2. Run tests:
    - `bash test/scripts/sandbox_4_e2e.sh`
    - `bash test/scripts/cleanup_sandbox_4_e2e.sh`
-3. If summary missing:
+3. Add preset windows:
+   - `./add_window.sh eza_tree`
+   - `./add_window.sh picker`
+4. If summary missing:
    - `bash scripts/debug_sandbox_4.sh`
-4. Use `scripts/path_helpers.sh` to reduce hardcoded paths.
+5. Use `scripts/path_helpers.sh` to reduce hardcoded paths.
