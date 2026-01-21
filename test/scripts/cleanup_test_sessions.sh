@@ -2,7 +2,8 @@
 set -euo pipefail
 
 sandbox_id="${1:-1}"
-base_dir="/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_playground/tmux_sandbox/test/resources"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+base_dir="$(cd "$script_dir/.." && pwd)/resources"
 server_name="sandbox_${sandbox_id}"
 
 tmux -L "$server_name" kill-session -t test_session_one 2>/dev/null || true
