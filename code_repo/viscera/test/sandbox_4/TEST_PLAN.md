@@ -5,7 +5,7 @@ Validate the 4-window workspace layout and auto-setup hook work reliably in a sa
 
 ## Setup
 - Launch sandbox 4 in a dedicated tmux server:
-  - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/sandboxes/sandbox_4/tmux.conf new-session`
+  - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/code_repo/viscera/sandboxes/sandbox_4/tmux.conf new-session`
 - Ensure the workspace root has `.tmux.md` and optional `README.md`.
 
 ## Test Cases

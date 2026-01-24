@@ -6,9 +6,9 @@
 - Capture learnings around tmux socket targeting and window lifecycle behavior.
 
 ## Current State
-- Sandbox configs live under `viscera/sandboxes/` with per-sandbox READMEs.
+- Sandbox configs live under `code_repo/viscera/sandboxes/` with per-sandbox READMEs.
 - Sandbox 3 chooser runs via a picker window launched with `send-keys` (popup flow was unreliable).
-- Sandbox 4 defaults and presets are defined in `viscera/sandboxes/sandbox_4/config.sh` with helper scripts for setup and preset windows.
+- Sandbox 4 defaults and presets are defined in `code_repo/viscera/sandboxes/sandbox_4/config.sh` with helper scripts for setup and preset windows.
 - Emoji paths remain a known risk for tmux command strings.
 - A no-emoji symlink is used in several places to avoid parsing failures.
 

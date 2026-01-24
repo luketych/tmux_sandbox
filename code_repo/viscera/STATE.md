@@ -57,7 +57,7 @@ Build a tmux-based project metadata and session selector system with multiple sa
 
 ## How to Resume
 1. Launch sandbox 4:
-   - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/sandboxes/sandbox_4/tmux.conf new-session`
+   - `tmux -L sandbox_4 -f /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/code_repo/viscera/sandboxes/sandbox_4/tmux.conf new-session`
 2. Run tests:
    - `bash test/scripts/sandbox_4_e2e.sh`
    - `bash test/scripts/cleanup_sandbox_4_e2e.sh`

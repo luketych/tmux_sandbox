@@ -5,7 +5,7 @@ Baseline sandbox for the session chooser and metadata sync. This is the simplest
 
 ## How to Run
 ```bash
-tmux -L sandbox_1 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/sandboxes/sandbox_1/tmux.conf" new-session
+tmux -L sandbox_1 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/code_repo/viscera/sandboxes/sandbox_1/tmux.conf" new-session
 ```
 
 ## What to Expect

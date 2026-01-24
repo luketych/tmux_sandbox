@@ -5,7 +5,7 @@ Experimental sandbox for OpenCode title and postfix metadata updates. Builds on 
 
 ## How to Run
 ```bash
-tmux -L sandbox_2 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/sandboxes/sandbox_2/tmux.conf" new-session
+tmux -L sandbox_2 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/code_repo/viscera/sandboxes/sandbox_2/tmux.conf" new-session
 ```
 
 ## What to Expect

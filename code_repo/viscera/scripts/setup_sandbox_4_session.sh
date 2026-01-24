@@ -17,7 +17,10 @@ target_session="${session_name}:"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
 noemoji_root="/Users/luketych/_/Dev/Dev_Classic/tmux_sandbox_noemoji"
-noemoji_viscera="$noemoji_root/viscera"
+noemoji_viscera="$noemoji_root/code_repo/viscera"
+if [ ! -d "$noemoji_viscera" ]; then
+  noemoji_viscera="$noemoji_root/viscera"
+fi
 
 # Prefer a no-emoji symlink to avoid shell parsing issues.
 if [ -d "$noemoji_viscera/scripts" ]; then

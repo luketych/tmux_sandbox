@@ -5,7 +5,7 @@ Four-window workspace with live summary output. This sandbox focuses on a full s
 
 ## How to Run
 ```bash
-tmux -L sandbox_4 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/sandboxes/sandbox_4/tmux.conf" new-session
+tmux -L sandbox_4 -f "/Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/code_repo/viscera/sandboxes/sandbox_4/tmux.conf" new-session
 ```
 
 Ensure the wrapper is installed (see the repo README) so hooks can run.
@@ -23,7 +23,7 @@ Ensure the wrapper is installed (see the repo README) so hooks can run.
 ```
 
 ## Preset Windows
-Preset windows are defined in `sandboxes/sandbox_4/config.sh` and are not auto-created. To add one:
+Preset windows are defined in `code_repo/viscera/sandboxes/sandbox_4/config.sh` and are not auto-created. To add one:
 
 ```bash
 ./add_window.sh eza_tree

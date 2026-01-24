@@ -1,9 +1,0 @@
-Session: sandbox4_e2e
-Root: /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera
-Desc: desc: Sandbox 4 E2E description
-
-README preview: /Users/luketych/_/Dev/Dev_Classic/classic_(🎻)/_tools/tmux/tmux_sandboxes/viscera/README.md
-----------------------------------------
-# Sandbox 4 Test README
-
-This is a test README for sandbox 4 summary verification.

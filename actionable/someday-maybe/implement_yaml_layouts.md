@@ -4,7 +4,7 @@
 Define window layouts declaratively and generate tmux sessions from configuration, rather than hardcoding window creation in scripts.
 
 ## What It Looks Like
-- `viscera/scripts/layouts/sandbox_4.yaml`
+- `code_repo/viscera/scripts/layouts/sandbox_4.yaml`
 - Config structure:
 
 ```yaml
