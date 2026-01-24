@@ -16,8 +16,8 @@ jobs:
       - name: Install tmux and eza
         run: sudo apt-get update && sudo apt-get install -y tmux eza
       - name: Sandbox 4 E2E
-        run: bash test/scripts/sandbox_4_e2e.sh
+        run: bash viscera/test/scripts/sandbox_4_e2e.sh
       - name: Sandbox 4 preset eza_tree
-        run: bash test/scripts/sandbox_4_preset_eza_tree.sh
+        run: bash viscera/test/scripts/sandbox_4_preset_eza_tree.sh
       - name: Run all tests
-        run: bash test/scripts/run_all_tests.sh
+        run: bash viscera/test/scripts/run_all_tests.sh 4
