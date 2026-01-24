@@ -29,10 +29,10 @@ fi
 
 tmux -L "$server_name" set-option -t sandbox4_e2e @root "$root_dir"
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/setup_sandbox_4_session.sh" sandbox4_e2e
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/sync_session_desc.sh" sandbox4_e2e
 
 expected_windows=(opencode files tui summary)
@@ -48,7 +48,7 @@ tmux -L "$server_name" select-window -t sandbox4_e2e:files
 tmux -L "$server_name" select-window -t sandbox4_e2e:tui
 tmux -L "$server_name" select-window -t sandbox4_e2e:summary
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/session_summary.sh" sandbox4_e2e > "$summary_log"
 
 if ! grep -q "Desc: desc: $automation_desc" "$summary_log"; then
