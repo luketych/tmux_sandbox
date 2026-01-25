@@ -13,13 +13,22 @@ jobs:
   open-pr:
     runs-on: ubuntu-latest
     steps:
-      - name: Create PR to main (if none exists)
-        uses: peter-evans/create-pull-request@v6
-        with:
-          branch: ${{ github.ref_name }}
-          base: main
-          title: "Fast-track: ${{ github.ref_name }}"
-          body: |
-            Auto-created PR from `${{ github.ref_name }}` → `main`.
-            Please review and approve if required.
-          labels: fast-track
+      - name: Create PR if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          # If an open PR already exists for this head->main, do nothing
+          existing=$(gh pr list --head "$HEAD" --base main --state open --json number --jq '.[0].number')
+          if [ -n "${existing:-}" ]; then
+            echo "PR already exists: #$existing"
+            exit 0
+          fi
+
+          gh pr create \
+            --base main \
+            --head "$HEAD" \
+            --title "Fast-track: $HEAD" \
+            --body "Auto-created PR from \`$HEAD\` → \`main\`."
