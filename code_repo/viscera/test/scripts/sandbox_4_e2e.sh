@@ -27,8 +27,14 @@ else
   tmux -L "$server_name" new-session -d -s sandbox4_e2e -c "$root_dir" 2>/dev/null || true
 fi
 
-tmux -L "$server_name" set-option -t sandbox4_e2e automatic-rename off || true
-tmux -L "$server_name" set-option -t sandbox4_e2e allow-rename off || true
+# In CI there is no attached client, so tmux defaults can rename windows to the
+# running command (e.g. "bash") and override the "opencode" rename.
+# Disable auto-rename at both session and window scope to keep window names stable.
+tmux -L "$server_name" set-option -t sandbox4_e2e -w automatic-rename off || true
+tmux -L "$server_name" set-option -t sandbox4_e2e -w allow-rename off || true
+# Apply the same rename controls to window index 0 explicitly (sandbox4_e2e:0).
+tmux -L "$server_name" set-window-option -t sandbox4_e2e:0 automatic-rename off || true
+tmux -L "$server_name" set-window-option -t sandbox4_e2e:0 allow-rename off || true
 
 tmux -L "$server_name" set-option -t sandbox4_e2e @root "$root_dir"
 
