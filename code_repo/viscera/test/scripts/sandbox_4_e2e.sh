@@ -27,12 +27,21 @@ else
   tmux -L "$server_name" new-session -d -s sandbox4_e2e -c "$root_dir" 2>/dev/null || true
 fi
 
+# In CI there is no attached client, so tmux defaults can rename windows to the
+# running command (e.g. "bash") and override the "opencode" rename.
+# Disable auto-rename at both session and window scope to keep window names stable.
+tmux -L "$server_name" set-option -t sandbox4_e2e -w automatic-rename off || true
+tmux -L "$server_name" set-option -t sandbox4_e2e -w allow-rename off || true
+# Apply the same rename controls to window index 0 explicitly (sandbox4_e2e:0).
+tmux -L "$server_name" set-window-option -t sandbox4_e2e:0 automatic-rename off || true
+tmux -L "$server_name" set-window-option -t sandbox4_e2e:0 allow-rename off || true
+
 tmux -L "$server_name" set-option -t sandbox4_e2e @root "$root_dir"
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/setup_sandbox_4_session.sh" sandbox4_e2e
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/sync_session_desc.sh" sandbox4_e2e
 
 expected_windows=(opencode files tui summary)
@@ -48,7 +57,7 @@ tmux -L "$server_name" select-window -t sandbox4_e2e:files
 tmux -L "$server_name" select-window -t sandbox4_e2e:tui
 tmux -L "$server_name" select-window -t sandbox4_e2e:summary
 
-TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
+TMUX_SERVER_NAME="$server_name" \
   /bin/bash "$sandbox_root/scripts/session_summary.sh" sandbox4_e2e > "$summary_log"
 
 if ! grep -q "Desc: desc: $automation_desc" "$summary_log"; then

@@ -10,6 +10,8 @@ fi
 tmux_cmd=(tmux)
 if [ -n "${TMUX_SOCKET:-}" ]; then
   tmux_cmd=(tmux -S "$TMUX_SOCKET")
+elif [ -n "${TMUX_SERVER_NAME:-}" ]; then
+  tmux_cmd=(tmux -L "$TMUX_SERVER_NAME")
 fi
 
 target_session="${session_name}:"
@@ -67,10 +69,14 @@ if ! command -v opencode >/dev/null 2>&1; then
   opencode_cmd="bash"
 fi
 
-opencode_window="$("${tmux_cmd[@]}" display-message -t "$session_name:opencode" -p '#{window_id}' 2>/dev/null || true)"
+opencode_window="$(${tmux_cmd[@]} list-windows -t "$target_session" -F '#{window_id} #{window_name}' | awk '$2 == "opencode" {print $1; exit}')"
 if [ -n "$first_window" ] && [ -z "$opencode_window" ]; then
   "${tmux_cmd[@]}" rename-window -t "$first_window" opencode
-  opencode_window="$first_window"
+fi
+
+opencode_window="$(${tmux_cmd[@]} list-windows -t "$target_session" -F '#{window_id} #{window_name}' | awk '$2 == "opencode" {print $1; exit}')"
+if [ -z "$opencode_window" ]; then
+  opencode_window="$(${tmux_cmd[@]} new-window -d -t "$target_session" -n opencode -c "$root_path" "$opencode_cmd" -P -F '#{window_id}' 2>/dev/null || true)"
 fi
 
 if [ -n "$opencode_window" ]; then
