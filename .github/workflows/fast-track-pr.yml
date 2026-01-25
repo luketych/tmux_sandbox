@@ -1,0 +1,25 @@
+name: Fast-track PR to main
+
+on:
+  push:
+    branches:
+      - "fast-track/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create PR to main (if none exists)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: ${{ github.ref_name }}
+          base: main
+          title: "Fast-track: ${{ github.ref_name }}"
+          body: |
+            Auto-created PR from `${{ github.ref_name }}` → `main`.
+            Please review and approve if required.
+          labels: fast-track
