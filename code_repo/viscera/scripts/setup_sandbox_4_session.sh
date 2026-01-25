@@ -10,6 +10,8 @@ fi
 tmux_cmd=(tmux)
 if [ -n "${TMUX_SOCKET:-}" ]; then
   tmux_cmd=(tmux -S "$TMUX_SOCKET")
+elif [ -n "${TMUX_SERVER_NAME:-}" ]; then
+  tmux_cmd=(tmux -L "$TMUX_SERVER_NAME")
 fi
 
 target_session="${session_name}:"
