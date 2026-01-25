@@ -72,7 +72,11 @@ fi
 opencode_window="$("${tmux_cmd[@]}" display-message -t "$session_name:opencode" -p '#{window_id}' 2>/dev/null || true)"
 if [ -n "$first_window" ] && [ -z "$opencode_window" ]; then
   "${tmux_cmd[@]}" rename-window -t "$first_window" opencode
-  opencode_window="$first_window"
+  opencode_window="$(${tmux_cmd[@]} display-message -t "$session_name:opencode" -p '#{window_id}' 2>/dev/null || true)"
+fi
+
+if [ -z "$opencode_window" ]; then
+  opencode_window="$(${tmux_cmd[@]} new-window -d -t "$target_session" -n opencode -c "$root_path" "$opencode_cmd" -P -F '#{window_id}' 2>/dev/null || true)"
 fi
 
 if [ -n "$opencode_window" ]; then
