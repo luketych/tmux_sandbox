@@ -27,6 +27,9 @@ else
   tmux -L "$server_name" new-session -d -s sandbox4_e2e -c "$root_dir" 2>/dev/null || true
 fi
 
+tmux -L "$server_name" set-option -t sandbox4_e2e automatic-rename off || true
+tmux -L "$server_name" set-option -t sandbox4_e2e allow-rename off || true
+
 tmux -L "$server_name" set-option -t sandbox4_e2e @root "$root_dir"
 
 TMUX_SOCKET="$(tmux -L "$server_name" display-message -p '#{socket_path}')" \
